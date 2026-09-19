@@ -1,0 +1,11 @@
+# Same roles routed through the LangChain loop instead. Running with this config
+# is the real test that the dispatch seam holds — nothing above runner.py changes.
+models:
+  example_role:
+    provider: openai
+    model: gpt-5.5
+    temperature: 0.3
+    max_tokens: 2000
+
+caps:
+  example_role_turns: 6

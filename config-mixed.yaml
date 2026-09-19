@@ -1,0 +1,23 @@
+# Both backends in one run: the honest test that the dispatch seam holds.
+#
+# Needs ANTHROPIC_API_KEY *and* OPENAI_API_KEY. The template ships a single role,
+# so there is nothing to mix yet — `example_role` stays on the native Anthropic
+# loop below. Add your second role (config.py `_ROLE_DEFAULTS` + `Caps`, then
+# uncomment and rename the block underneath) and this file runs one role through
+# each backend in a single process.
+models:
+  example_role:
+    provider: anthropic
+    model: claude-sonnet-5
+    temperature: 0.3
+    max_tokens: 2000
+
+  # reviewer_role:
+  #   provider: openai
+  #   model: gpt-5.5
+  #   temperature: 0.3
+  #   max_tokens: 2000
+
+caps:
+  example_role_turns: 6
+  # reviewer_role_turns: 4
